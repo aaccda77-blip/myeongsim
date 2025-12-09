@@ -10,16 +10,17 @@ import base64
 import io
 
 # --- Google Sheets ---
+# --- Google Sheets ---
+import traceback
+
 def init_google_sheet():
     """
     Initializes the Google Sheet connection using secrets.
     Returns the sheet object.
     """
     try:
-        # Construct credentials from streamlit secrets
-        scope = ['https://spreadsheets.google.com/feeds', 'https://www.googleapis.com/auth/drive']
-        
-        # Create a dict from the secrets object to pass to ServiceAccountCredentials
+        # Create a dict from the secrets object to pass to service_account_from_dict
+        # gspread expects specific keys in the dict
         creds_dict = {
             "type": st.secrets["google_service_account"]["type"],
             "project_id": st.secrets["google_service_account"]["project_id"],
@@ -30,21 +31,24 @@ def init_google_sheet():
             "auth_uri": st.secrets["google_service_account"]["auth_uri"],
             "token_uri": st.secrets["google_service_account"]["token_uri"],
             "auth_provider_x509_cert_url": st.secrets["google_service_account"]["auth_provider_x509_cert_url"],
-            "client_x509_cert_url": st.secrets["google_service_account"]["client_x509_cert_url"]
+            "client_x509_cert_url": st.secrets["google_service_account"]["client_x509_cert_url"],
+            "universe_domain": st.secrets["google_service_account"].get("universe_domain", "googleapis.com")
         }
         
-        creds = ServiceAccountCredentials.from_json_keyfile_dict(creds_dict, scope)
-        client = gspread.authorize(creds)
+        # Use gspread's native service account auth (handles scopes and refresh tokens automatically)
+        client = gspread.service_account_from_dict(creds_dict)
         
-        # Open the sheet (assuming the sheet name is 'Saju_Reports' or user configures it)
-        # For now, we'll try to open by name 'Saju_Reports' or create it if possible (gspread doesn't create easily without drive api)
-        # We will assume the user has a sheet named 'Saju_Reports' shared with the service account.
-        # Alternatively, we can use a secret for the sheet name.
+        # Open by title
         sheet_name = st.secrets.get("google_sheet_name", "Saju_Reports")
         sheet = client.open(sheet_name).sheet1
         return sheet
+    except gspread.SpreadsheetNotFound:
+        st.error(f"Google Sheets Error: 스프레드시트 '{sheet_name}'를 찾을 수 없습니다. 서비스 계정({creds_dict.get('client_email')})에게 시트를 '공유'했는지 확인하세요.")
+        return None
     except Exception as e:
-        st.error(f"Google Sheets Error: {e}")
+        # Print full traceback to help debugging cryptic errors
+        error_details = traceback.format_exc()
+        st.error(f"Google Sheets Error: {e}\n\nDetails:\n{error_details}")
         return None
 
 def append_to_sheet(row_data):

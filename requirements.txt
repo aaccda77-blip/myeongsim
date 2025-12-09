@@ -1,6 +1,7 @@
 streamlit
 google-generativeai
-gspread
+gspread==6.1.2
+google-auth
 oauth2client
 pandas
 gTTS
