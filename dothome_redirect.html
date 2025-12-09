@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>명심코칭 AI 리포트 시스템</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+            font-family: 'Noto Sans KR', sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #d4af37;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script>
+        // 중요: 배포 후 발급받은 Streamlit 앱 주소로 아래 URL을 변경해주세요!
+        const STREAMLIT_APP_URL = "https://www.sajucbt.com";
+
+        setTimeout(function () {
+            window.location.href = STREAMLIT_APP_URL;
+        }, 1000); // 1초 후 이동
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="loader"></div>
+        <h2>새로운 AI 시스템으로 이동 중입니다...</h2>
+        <p>잠시만 기다려주세요.</p>
+        <p><small><a href="#" onclick="window.location.href = STREAMLIT_APP_URL">클릭하여 바로 이동하기</a></small></p>
+    </div>
+</body>
+
+</html>
