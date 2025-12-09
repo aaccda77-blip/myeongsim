@@ -43,13 +43,44 @@ st.markdown("""
         background-color: #d4edda;
         color: #155724;
         border-radius: 5px;
-        text-align: center;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+    .stButton > button:hover {
+        background-color: #f4e1b8; /* Lighter Gold hover */
+        box-shadow: 0 0 15px rgba(244, 225, 184, 0.4);
+        border: none;
+        color: #0a192f;
+    }
+    
+    /* Expander/Info Boxes */
+    .streamlit-expanderHeader {
+        background-color: #112240;
+        color: #f4e1b8;
+    }
+    
+    /* Hide Default Header/Footer */
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+    
+    /* Center Container override */
+    .block-container {
+        max-width: 600px;
+        padding-top: 2rem;
+        padding-bottom: 5rem;
     }
 </style>
 """, unsafe_allow_html=True)
 
+# --- Header Section ---
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    # Use a unicode emoji or icon if image is not available, or use the image user uploaded if I had it hosting
+    st.markdown("<h1 style='text-align: center; font-size: 2.5rem;'>🔮 명심코칭</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; color: #f4e1b8; margin-bottom: 2rem;'>당신의 운명을 읽고, 더 나은 내일을 제안합니다.</p>", unsafe_allow_html=True)
+
+
 def landing_page():
-    st.markdown("<h1 class='header-text'>🔮 명심코칭 AI 사주 분석 신청</h1>", unsafe_allow_html=True)
     st.write("당신의 고민을 입력하시면, AI가 명리학적으로 분석하여 이메일로 리포트를 보내드립니다.")
 
     with st.form("request_form"):
